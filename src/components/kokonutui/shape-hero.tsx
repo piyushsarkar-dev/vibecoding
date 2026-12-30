@@ -794,7 +794,11 @@ const DEFAULT_SHAPES: HeroShape[] = [
     content: "AI Assistants",
     className: cn(PILL, OUTLINE),
   },
-  { id: "ai-video-tools", content: "AI Video Tools", className: cn(PILL, SOLID) },
+  {
+    id: "ai-video-tools",
+    content: "AI Video Tools",
+    className: cn(PILL, SOLID),
+  },
   {
     id: "dot-3",
     content: (
@@ -867,7 +871,8 @@ const DEFAULT_SHAPES: HeroShape[] = [
         src="/logos/openai.svg"
       />
     ),
-    className: "size-16 border border-zinc-200 bg-white dark:border-transparent",
+    className:
+      "size-16 border border-zinc-200 bg-white dark:border-transparent",
   },
   {
     id: "developer-tools",

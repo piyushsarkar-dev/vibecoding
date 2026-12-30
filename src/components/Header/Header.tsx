@@ -10,19 +10,19 @@ const Header = () => {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <Link
           href={"/"}
-          className="flex items-center gap-2">
-          <Image
-            src="/logo.png"
-            alt="VibeCoding logo"
-            width={533}
-            height={901}
-            loading="eager"
-            className="h-8 w-auto shrink-0 object-contain"
-          />
+          className="flex items-center">
           <h1
-            className="text-2xl font-semibold tracking-tight"
-            aria-label="App Name">
-            VibeCoding
+            className="flex items-baseline text-2xl font-semibold tracking-tight"
+            aria-label="VibeCoding">
+            <Image
+              src="/logo.png"
+              alt="V"
+              width={533}
+              height={901}
+              loading="eager"
+              className="mr-[-0.06em] inline-block h-[1.18em] w-auto shrink-0 translate-y-[0.14em] object-contain select-none"
+            />
+            <span>ibeCoding</span>
           </h1>
         </Link>
 
