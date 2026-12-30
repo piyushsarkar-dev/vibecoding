@@ -1,8 +1,19 @@
 import Header from "@/components/Header/Header";
 import ThemeProvider from "@/components/Providers/ThemeProvider";
 import { geistMono, geistSans } from "@/lib/fonts";
+import type { Metadata } from "next";
 import { ReactNode } from "react";
 import "./globals.css";
+
+export const metadata: Metadata = {
+  icons: {
+    icon: {
+      url: "/icon.png",
+      sizes: "192x192",
+      type: "image/png",
+    },
+  },
+};
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -21,7 +32,7 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
           enableSystem={false}>
           <Header />
 
-          <main className="mx-auto max-w-7xl px-6 py-3">{children}</main>
+          <main className="w-full">{children}</main>
         </ThemeProvider>
       </body>
     </html>
