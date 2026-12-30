@@ -47,6 +47,8 @@ export interface ShapeHeroProps extends Omit<
   shapes?: HeroShape[];
   /** Share of the hero's area the pile may fill; extra shapes are left out. */
   fill?: number;
+  /** Called once after the initial drop settles into rest. */
+  onSettled?: () => void;
 }
 
 /* ---------------------------------------------------------------------------
@@ -493,12 +495,17 @@ export default function ShapeHero({
   as: Heading = "h1",
   shapes = DEFAULT_SHAPES,
   fill = 0.3,
+  onSettled,
   ref,
   ...props
 }: ShapeHeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLElement, []);
   const layerRef = useRef<HTMLDivElement>(null);
+  const onSettledRef = useRef(onSettled);
+  useEffect(() => {
+    onSettledRef.current = onSettled;
+  }, [onSettled]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: restarts the drop when the set of shapes changes, not on every new array.
   useEffect(() => {
@@ -522,8 +529,16 @@ export default function ShapeHero({
     let last = 0;
     let carry = 0;
     let started = false;
+    let settled = false;
     let visible = false;
     let cancelled = false;
+
+    const notifySettled = () => {
+      if (!settled && !cancelled) {
+        settled = true;
+        onSettledRef.current?.();
+      }
+    };
 
     const loop = (now: number) => {
       raf = 0;
@@ -535,6 +550,9 @@ export default function ShapeHero({
         carry -= STEP;
       }
       render(world.bodies);
+      if (asleep) {
+        notifySettled();
+      }
       if (!asleep && visible) {
         raf = requestAnimationFrame(loop);
       }
@@ -559,6 +577,7 @@ export default function ShapeHero({
           steps++;
         }
         render(world.bodies);
+        notifySettled();
         return;
       }
       render(world.bodies);
